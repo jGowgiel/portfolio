@@ -26,7 +26,7 @@ const sortedEntries = (await getCollection(collection)).sort((a, b) => {
                     <Card
                         title={entry.data.title}
                         subtitle={`${entry.data.date} | ${entry.data.author}`}
-                        navTarget={`/${collection}/${entry.slug}`}
+                        navTarget={`/${collection}/${entry.id}`}
                         imgInfo={entry.data.image}
                     />
                 </li>
