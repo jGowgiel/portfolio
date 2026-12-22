@@ -6,23 +6,19 @@ import { bindings, defineConfig } from "cf/config";
  */
 
 export default defineConfig({
-	worker: {
-		name: "portfolio",
-		compatibilityDate: "2025-06-22",
-		compatibilityFlags: [
-			"nodejs_compat",
-		],
-		entrypoint: "@astrojs/cloudflare/entrypoints/server",
-		observability: {
-			enabled: true,
-		},
-		domains: [
-			"jarodg.dev",
-			"www.jarodg.dev",
-		],
-		env: {
-			NODE_VERSION: bindings.text("24"),
-			ASSETS: bindings.assets(),
-		},
-	},
+    worker: {
+        name: "portfolio",
+        compatibilityDate: "2025-06-22",
+        compatibilityFlags: ["nodejs_compat"],
+        entrypoint: "@astrojs/cloudflare/entrypoints/server",
+        observability: {
+            enabled: true,
+        },
+        domains: ["jarodg.dev", "www.jarodg.dev"],
+        env: {
+            NODE_VERSION: bindings.text("24"),
+            PNPM_VERSION: bindings.text("12"),
+            ASSETS: bindings.assets(),
+        },
+    },
 });
